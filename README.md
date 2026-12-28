@@ -1,81 +1,72 @@
 # Email Campaign Effectiveness Prediction
 
-> **Data Analyst & Business Intelligence Analyst portfolio project**
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Complete-success)
 
-A Python machine-learning notebook for analysing email-campaign outcomes and building a multi-class classification workflow.
+## Business Objective
 
-## Project objective
-
-The project explores which campaign, audience, and engagement features are associated with different email outcomes. It demonstrates data preparation, class-imbalance handling, model comparison, and interpretation of classification results.
-
-## Workflow
-
-- Data inspection and quality checks
-- Exploratory analysis of campaign outcomes
-- Feature preparation and preprocessing
-- Multi-class model training and comparison
-- Evaluation with class-aware metrics
-- Feature-importance and explainability analysis
+Predict whether an email campaign will be ignored, opened, or acknowledged. The notebook compares multi-class classification approaches to help marketing teams understand campaign outcomes and the limitations of predictive targeting.
 
 ## Dataset
 
-**data_email_campaign.csv** contains 68,353 rows and 12 columns according to the project documentation. Confirm the dataset source, licence, and target definition before external reuse.
+- **68,353 records**
+- **12 columns**
+- Campaign, audience, subject, content, communication, location, and outcome fields
 
-## Files
+The documented target has substantial class imbalance: approximately 80% ignored, 16% opened, and 4% acknowledged.
 
-- **Email_Campaign_Effectiveness_Prediction_End_to_End_Machine_Learning_Capstone_Project.ipynb** — analysis notebook
-- **data_email_campaign.csv** — dataset
-- **README.md** — project documentation
+## Analytical Workflow
 
-## Tools
+- Data cleaning and missing-value treatment
+- Exploratory and statistical analysis
+- Feature engineering and encoding
+- Multicollinearity review
+- Class-imbalance handling
+- Multi-model training and hyperparameter tuning
+- Precision, recall, F1, accuracy, confusion matrix, and ROC-AUC evaluation
+- Feature-importance and explainability review
 
-Python, pandas, NumPy, Matplotlib, Seaborn, SciPy, scikit-learn, imbalanced-learn, XGBoost, statsmodels, and SHAP.
+## Tools and Skills
 
-## How to run
+**Python, pandas, NumPy, scikit-learn, imbalanced-learn, XGBoost, SHAP, statsmodels, Matplotlib, Seaborn**
 
-1. Install Python and Jupyter Notebook.
-2. Install the packages used by the notebook, including pandas, NumPy, scikit-learn, imbalanced-learn, XGBoost, SHAP, statsmodels, Matplotlib, and Seaborn.
-3. Keep **data_email_campaign.csv** in the repository directory.
-4. Open **Email_Campaign_Effectiveness_Prediction_End_to_End_Machine_Learning_Capstone_Project.ipynb**.
-5. Run the cells in order and review the class distribution before interpreting accuracy.
+## Repository Contents
 
-## Evaluation
+| File | Description |
+|---|---|
+| `Email_Campaign_Effectiveness_Prediction_End_to_End_Machine_Learning_Capstone_Project.ipynb` | Complete analysis and modelling notebook |
+| `data_email_campaign.csv` | Source campaign data |
+| `requirements.txt` | Python dependencies |
+| `README.md` | Project documentation |
 
-Prioritise macro F1, class-wise precision and recall, the confusion matrix, and a clearly documented validation strategy. Do not describe the notebook as a production system unless a reusable training/inference pipeline and deployment artefacts are added.
+## How to Run
 
+```bash
+pip install -r requirements.txt
+jupyter notebook
+```
 
-## Business problem and decision
+Open the notebook and run the cells sequentially. Review the class distribution before interpreting aggregate accuracy.
 
-### Business problem
-Marketing teams need to understand which campaign and audience factors are associated with different email outcomes. If campaign performance is evaluated only with overall accuracy, the team may overlook weak performance for smaller but commercially important outcome classes.
+## Model Evaluation
 
-### Analyst question
-Which features help distinguish campaign outcomes, how balanced are the classes, and which errors would be most costly for a marketing team?
+The notebook compares several classification approaches, including tuned ensemble models. Its evaluation explicitly highlights:
 
-### Decision supported
-CRM and campaign teams can use the analysis to prioritise audience investigation, improve campaign design, and define experiments for targeting or message optimisation. The model should support decisions, not replace campaign testing.
+- Stronger performance on the majority “Ignored” class
+- Lower precision and recall for minority outcomes
+- Training-versus-test overfitting in more complex models
+- The importance of class-aware metrics instead of accuracy alone
 
-### Potential success measure
-Evaluate macro F1, class-wise precision and recall, confusion matrices, calibration, and incremental campaign results from controlled experiments.
+## Business Value
 
-## Analyst value
-
-> **Portfolio focus:** Marketing Analytics · Campaign Performance · Classification Insights
-
-**Stakeholder lens:** Marketing managers, campaign owners, CRM teams, and growth analysts.
-
-**Skills demonstrated:** Data preparation, multi-class classification, class-imbalance awareness, model comparison, explainability, and class-wise performance evaluation.
-
-**Decision support:** Helps frame which campaign and audience signals may be associated with email outcomes without overstating correlation as causation.
+The project demonstrates how a marketing or CRM team can evaluate campaign-response models, prioritise campaign and audience signals, and identify segments that require controlled testing rather than automated targeting.
 
 ## Limitations
 
-- The repository contains a notebook workflow, not a deployed campaign-scoring service.
-- Results depend on the target definition, class balance, and preprocessing choices in the notebook.
-- Add a fixed random seed, baseline model, and test-set metrics to make future comparisons reproducible.
+This is a notebook prototype, not a deployed scoring service. Model quality depends on data provenance, target definitions, class balance, and validation strategy. Minority-class performance should be improved and evaluated on a fixed holdout before operational use.
 
 ## Author
 
-**Vishal Londhekar** — Data Analyst | Machine Learning Portfolio
-
-[GitHub profile](https://github.com/vishal-Londhekar)
+**Vishal Londhekar** — Data Analyst | Machine Learning
+[LinkedIn](https://www.linkedin.com/in/vishal-londhekar) · [GitHub](https://github.com/vishal-Londhekar)
